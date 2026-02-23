@@ -21,6 +21,23 @@ async def init_pool() -> None:
     await _pool.open()
 
 
+async def init_db() -> None:
+    if _pool is None:
+        raise RuntimeError("Database pool is not initialized")
+    async with _pool.connection() as conn:
+        await conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS urls (
+                id           SERIAL PRIMARY KEY,
+                short_code   VARCHAR(32)  NOT NULL UNIQUE,
+                original_url TEXT         NOT NULL,
+                created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+                visit_count  INTEGER      NOT NULL DEFAULT 0
+            )
+            """
+        )
+
+
 async def close_pool() -> None:
     global _pool
     if _pool:

@@ -3,13 +3,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 
-from app.database import close_pool, init_pool
+from app.database import close_pool, init_db, init_pool
 from app.routes.urls import router as urls_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_pool()
+    await init_db()
     yield
     await close_pool()
 
