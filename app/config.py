@@ -1,7 +1,9 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env")
+
     # Database
     database_url: str
 
@@ -12,9 +14,6 @@ class Settings(BaseSettings):
     # Connection pool
     db_min_connections: int = 2
     db_max_connections: int = 10
-
-    class Config:
-        env_file = ".env"
 
 
 settings = Settings()
