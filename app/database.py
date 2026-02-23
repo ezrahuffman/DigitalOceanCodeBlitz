@@ -25,9 +25,6 @@ async def init_db() -> None:
     if _pool is None:
         raise RuntimeError("Database pool is not initialized")
     async with _pool.connection() as conn:
-        await conn.set_autocommit(True)
-        await conn.execute("GRANT CREATE ON SCHEMA public TO CURRENT_USER")
-    async with _pool.connection() as conn:
         await conn.execute(
             """
             CREATE TABLE IF NOT EXISTS urls (
