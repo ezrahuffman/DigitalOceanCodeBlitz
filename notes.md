@@ -10,6 +10,5 @@
 ## Scaling
 * TODO: cache
 * TODO: seperate services (i.e. generate url could be its own service)
-* TODO: allow for temperary shortened urls (and have a service to cleanthem out of db)
-* TODO: migrate away from dev db to managed Postgres db
+* TODO: allow for temperary shortened urls (and have a service to clean them out of db)
 * TODO: use HashIds of sequential id at scale instead of random selection of 7 characters
